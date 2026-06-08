@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JournaLens - Explorer Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --ink-color: #2c2420;
+        --paper-color: #f0ebe0;
+        --accent-color: #8c2f1b; /* Terracotta / Wax Seal Red */
+        --highlight-color: #d4a373; /* Gold/Tan */
+      }
+      body {
+        font-family: 'Cormorant Garamond', serif;
+        background-color: var(--paper-color);
+        color: var(--ink-color);
+        /* Parchment Texture */
+        background-image: url("https://www.transparenttextures.com/patterns/aged-paper.png");
+        background-blend-mode: multiply;
+      }
+      .font-display {
+        font-family: 'Cinzel', serif;
+      }
+      .font-hand {
+        font-family: 'Patrick Hand', cursive;
+      }
+      
+      /* Vintage Border */
+      .border-journal {
+        border: 2px solid var(--ink-color);
+        border-radius: 2px;
+        box-shadow: 3px 3px 0px 0px rgba(44, 36, 32, 0.2);
+      }
+
+      .btn-vintage {
+        background-color: transparent;
+        border: 2px solid var(--ink-color);
+        color: var(--ink-color);
+        font-family: 'Cinzel', serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transition: all 0.3s ease;
+      }
+      .btn-vintage:hover:not(:disabled) {
+        background-color: var(--ink-color);
+        color: var(--paper-color);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .btn-vintage:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.05); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #a8a29e; 
+        border: 1px solid var(--paper-color);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #78716c; 
+      }
+      
+      .animate-compass {
+        animation: spin-slow 10s linear infinite;
+      }
+      @keyframes spin-slow {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.33.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
